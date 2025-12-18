@@ -43,3 +43,25 @@
     --ckpt outputs_dml_e3_200/best_dml_all.pth
 
   （dataset_split/noise と dataset_split/signal にラベル付きデータが必要）
+
+• --ckpt を省略した場合、次の順で最初に見つかった best_dml_all.pth を使います（EMSVfilter.py 内の探索順）:
+
+  1. スクリプトと同じディレクトリ (EMSVfilter.py の隣) の best_dml_all.pth
+  2. カレントディレクトリ（実行時の CWD）の best_dml_all.pth
+  3. outputs_dml_e3_pl1/best_dml_all.pth
+
+オプション未指定時のデフォルト挙動は以下のとおりです。
+
+  - data_root: カレントディレクトリ (.)。ここから再帰的に sample_*/control_* を探します。
+  - ckpt: 前述の探索順で見つけた best_dml_all.pth。
+  - thresholds: デフォルト [0.7, 0.075, 0.975]（ResNet/Swin/ViT）。--tune_root が指定されていなければこれを使用。
+  - tune_root: 空（チューニングしない）。
+  - limit: 0（無制限）。
+  - image_size: 224
+  - batch_size: 64
+  - num_workers: 0
+  - out_tsv: pred_from_best_dml.tsv
+  - out_json: pred_from_best_dml.json（JSON を出力する。空文字を渡すと無効化可能）
+
+  つまり、python EMSVfilter.py だけで実行すると「カレント配下を探索 → デフォルト閾値で推論 → TSV/JSON を保存」する動作に
+  なります。
